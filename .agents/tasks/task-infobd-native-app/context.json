@@ -1,0 +1,25 @@
+{
+  "project_type": "React Native (Expo) mobile app - greenfield project connecting to WordPress REST API",
+  "language": "TypeScript/JavaScript (React Native)",
+  "build_system": "Expo CLI / npm - no package installs possible in sandbox (INTEGRATIONS_ONLY network)",
+  "test_framework": "None - source files only, user will run locally",
+  "build_command": "N/A - INTEGRATIONS_ONLY network, no npm install possible. User builds locally.",
+  "test_command": "N/A - INTEGRATIONS_ONLY network. Validate via AST/syntax checks only.",
+  "verification_instructions": "Verify all source files exist, are syntactically valid JS/TS, and reference correct imports. No runtime verification possible.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "User clones repo, runs `npm install`, then `npx expo start` to launch dev server",
+  "environment_constraints": "INTEGRATIONS_ONLY network - cannot install npm packages, cannot run expo/metro bundler. All source files must be created manually. Include complete package.json so user can install locally.",
+  "contribution_requirements": "All code in /projects/sandbox/Website-for-build. Complete Expo project structure.",
+  "key_patterns": "WordPress REST API at infobd.online/wp-json/wp/v2/. Custom post types: infobd_game (slug: games), infobd_product (slug: shop). Custom taxonomies: game_genre, game_platform, product_cat. Custom meta fields: _infobd_views, _infobd_likes, _infobd_breaking, _infobd_trending, _product_price, _product_sale_price, _product_sku, _product_stock, _product_buy_url, _game_score, _game_developer, _game_release, _game_sysreq. Currency: BDT (symbol: taka). Bilingual: Bengali (Hind Siliguri) + English (Inter). Dark theme base color: #0a0a1a.",
+  "relevant_files": [
+    "/projects/sandbox/New-Website/infobd-mega-plugin/includes/class-news.php",
+    "/projects/sandbox/New-Website/infobd-mega-plugin/includes/class-gaming.php",
+    "/projects/sandbox/New-Website/infobd-mega-plugin/includes/class-ecommerce.php",
+    "/projects/sandbox/New-Website/infobd-mega-plugin/includes/class-features.php",
+    "/projects/sandbox/New-Website/infobd-mega-plugin/includes/class-options.php",
+    "/projects/sandbox/New-Website/infobd-3d-theme/single.php",
+    "/projects/sandbox/New-Website/infobd-3d-theme/header.php",
+    "/projects/sandbox/New-Website/infobd-3d-theme/functions.php"
+  ],
+  "directory_structure": "Greenfield Expo project to be created at /projects/sandbox/Website-for-build with standard Expo structure: App.tsx, app.json, package.json, src/ with screens, components, services, hooks, contexts, i18n, constants, navigation, and assets directories."
+}

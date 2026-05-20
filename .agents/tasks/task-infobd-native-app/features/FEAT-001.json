@@ -1,0 +1,49 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the complete Expo project foundation - all config files, navigation structure, theme system, i18n system, WordPress API service layer, and shared components. This is the core infrastructure the entire app depends on.",
+  "status": "in_progress",
+  "steps": [
+    "Create package.json with all dependencies: expo ~50, react-native, @react-navigation/native + stack + bottom-tabs, react-native-screens, react-native-safe-area-context, @react-native-async-storage/async-storage, react-native-webview, react-native-share, expo-notifications, expo-linking, expo-constants, expo-splash-screen, react-native-reanimated, react-native-gesture-handler, react-native-render-html, typescript, @types/react, @types/react-native",
+    "Create app.json with Expo config: name 'Infobd News', slug 'infobd-news', scheme 'infobd', iOS/Android config, splash screen settings, icon placeholders, notification config",
+    "Create tsconfig.json with path aliases (@/ for src/)",
+    "Create babel.config.js for Expo with reanimated plugin",
+    "Create App.tsx entry point that wraps app in ThemeProvider, LanguageProvider, and NavigationContainer",
+    "Create src/constants/theme.ts with light/dark theme objects (dark base #0a0a1a, accent #ff2d55, secondary #00d4ff, gold #ffd60a). Include typography with Hind Siliguri for Bengali and Inter for English",
+    "Create src/constants/api.ts with BASE_URL='https://infobd.online/wp-json/wp/v2', endpoints for posts, categories, games, products, search, custom meta fields",
+    "Create src/constants/colors.ts with category color map for color-coded categories",
+    "Create src/contexts/ThemeContext.tsx with dark mode toggle persisted to AsyncStorage",
+    "Create src/contexts/LanguageContext.tsx with Bengali/English toggle persisted to AsyncStorage",
+    "Create src/contexts/FontSizeContext.tsx with A-/A+ font scaling (0.8x to 1.4x) persisted to AsyncStorage",
+    "Create src/i18n/bn.ts and src/i18n/en.ts with translation strings for all UI labels (Home, Categories, Games, Shop, Search, Breaking News, Trending, Read More, Share, Like, Bookmark, Dark Mode, Settings, etc.)",
+    "Create src/i18n/index.ts that exports a useTranslation hook reading from LanguageContext",
+    "Create src/services/api.ts with functions: fetchPosts, fetchPost, fetchCategories, fetchPostsByCategory, searchPosts, fetchGames, fetchGame, fetchGameGenres, fetchProducts, fetchProduct, fetchProductCategories, fetchTrendingPosts, fetchBreakingNews. All use fetch() with proper error handling and response typing",
+    "Create src/services/storage.ts for AsyncStorage helpers (bookmarks, wishlist, likes, compare list, preferences)",
+    "Create src/types/index.ts with TypeScript interfaces: Post, Category, Game, GameGenre, Product, ProductCategory, Author, MediaItem - mapped to WP REST API response shapes including custom meta fields",
+    "Create src/navigation/RootNavigator.tsx with bottom tab navigator (Home, Categories, Games, Shop, Search) and stack navigators for each tab",
+    "Create src/navigation/types.ts with navigation param list types",
+    "Create src/components/common/LoadingSpinner.tsx - animated loading indicator",
+    "Create src/components/common/ErrorView.tsx - error state with retry button",
+    "Create src/components/common/CachedImage.tsx - image component with placeholder",
+    "Create src/components/common/BackToTop.tsx - floating button to scroll to top",
+    "Create src/components/common/AdSlot.tsx - placeholder component for ad integration",
+    "Create assets/icon.png and assets/splash.png as placeholder references in app.json",
+    "Create .gitignore for node_modules, .expo, dist, *.jks, *.p8, *.p12, *.key, *.mobileprovision"
+  ],
+  "acceptance_criteria": [
+    "All config files (package.json, app.json, tsconfig.json, babel.config.js) exist and are valid JSON/JS",
+    "App.tsx exists and imports from all context providers and navigation",
+    "Theme system supports light/dark with all color tokens defined",
+    "API service has typed functions for all WordPress endpoints (posts, games, products, categories, search)",
+    "i18n has Bengali and English translations for all major UI strings",
+    "Navigation structure has 5 bottom tabs with nested stack navigators",
+    "All TypeScript types match the WordPress REST API response structure including custom meta"
+  ],
+  "verification": [
+    "Verify all files exist using ls/find",
+    "Check JSON files are valid with node -e or python -c json.loads",
+    "Grep for required exports in each module"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

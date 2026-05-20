@@ -1,0 +1,7 @@
+{
+  "task_id": "task-infobd-native-app",
+  "task_description": "Build a complete React Native (Expo) mobile app for the infobd.online WordPress news portal. The app connects to the WordPress REST API and includes all user-facing features: breaking news, trending posts, gaming zone, eCommerce/shop, dark mode, bilingual support (Bengali/English), font size control, social sharing, bookmarks, likes, push notifications, live search, and ads integration.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}

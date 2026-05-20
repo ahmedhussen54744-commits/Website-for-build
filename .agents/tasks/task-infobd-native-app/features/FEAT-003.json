@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Create push notification setup, complete the app polish (splash screen, app icons config, deep linking), and add a comprehensive README.md with setup/build/run instructions for the user.",
+  "status": "pending",
+  "steps": [
+    "Create src/services/notifications.ts - Push notification registration using expo-notifications, permission request, token storage, notification handler that navigates to relevant post/game/product on tap.",
+    "Create src/utils/helpers.ts - Utility functions: formatDate (Bengali/English date formatting), calculateReadingTime, stripHtml, truncateText, formatViewCount (1K, 1M etc), getCategoryColor, getScoreColor.",
+    "Create src/utils/htmlRenderer.ts - Configuration for react-native-render-html: custom renderers for images (zoomable), links (open in WebView or external), iframes, code blocks. Style mapping that respects dark mode and font size context.",
+    "Create src/screens/WebViewScreen.tsx - In-app WebView for external links (buy URLs, external articles).",
+    "Create src/components/common/ImageZoom.tsx - Zoomable image component using gesture handler for pinch-to-zoom on post/product images.",
+    "Create app entry point index.js that registers the App component",
+    "Create eas.json for EAS Build configuration (development, preview, production profiles for both iOS and Android)",
+    "Create README.md with: (1) App overview and features list, (2) Screenshots placeholder section, (3) Prerequisites (Node.js, Expo CLI, Android Studio / Xcode), (4) Installation steps (git clone, npm install, npx expo start), (5) Building for production (eas build), (6) WordPress API requirements (which endpoints and custom fields must be exposed), (7) Push notification setup guide, (8) Customization guide (changing colors, API URL, app name), (9) Folder structure explanation, (10) License (GPL v2).",
+    "Create assets/adaptive-icon.png placeholder reference and assets/favicon.png reference in app.json"
+  ],
+  "acceptance_criteria": [
+    "Push notification service exists with registration, permission, and handler logic",
+    "Utility functions cover all formatting needs (dates, numbers, HTML stripping)",
+    "HTML renderer config respects dark mode and font size",
+    "WebView screen exists for external URLs",
+    "Image zoom component exists with gesture handling",
+    "EAS build config exists with proper profiles",
+    "README.md has comprehensive setup and build instructions in both English and Bengali",
+    "index.js entry point exists"
+  ],
+  "verification": [
+    "Verify all files exist and have proper exports",
+    "Verify README.md contains installation, build, and API requirement sections",
+    "Verify eas.json is valid JSON with build profiles"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
