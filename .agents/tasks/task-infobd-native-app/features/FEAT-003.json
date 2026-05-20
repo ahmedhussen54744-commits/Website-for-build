@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Create push notification setup, complete the app polish (splash screen, app icons config, deep linking), and add a comprehensive README.md with setup/build/run instructions for the user.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create src/services/notifications.ts - Push notification registration using expo-notifications, permission request, token storage, notification handler that navigates to relevant post/game/product on tap.",
     "Create src/utils/helpers.ts - Utility functions: formatDate (Bengali/English date formatting), calculateReadingTime, stripHtml, truncateText, formatViewCount (1K, 1M etc), getCategoryColor, getScoreColor.",
