@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "fix",
   "description": "Fix critical code review issues: broken hero image URIs, error handling, unregistered navigation routes, notification wiring, tags display, and settings notification toggle.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Fix broken hero image URIs in PostDetailScreen, GameDetailScreen, ProductDetailScreen by using _embedded['wp:featuredmedia'][0].source_url",
     "Add _embedded optional field to Post, Game, Product types in src/types/index.ts",
@@ -26,5 +26,5 @@
     "All imports resolve correctly"
   ],
   "blocked_reason": null,
-  "findings": null
+  "findings": "All 6 review issues fixed plus bonus fixes to card components that had the same broken image pattern. Total 19 files modified (21 including task tracking files). All files pass balanced syntax checks. INTEGRATIONS_ONLY network means no runtime/TypeScript compiler verification possible."
 }
