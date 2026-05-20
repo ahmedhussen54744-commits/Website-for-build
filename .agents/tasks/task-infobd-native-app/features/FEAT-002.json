@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Create all screen components and feature-specific components for the complete app UI - Home screen with breaking news ticker and trending posts, Single Post view with all features, Category screens, Gaming Zone, eCommerce/Shop, Search, and Settings/Profile.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create src/screens/HomeScreen.tsx - Main screen with: (1) Breaking news horizontal ticker at top, (2) Trending posts section (horizontal scroll cards), (3) Latest posts feed (vertical list with thumbnails, category badges with colors, reading time, view count). Pull-to-refresh, infinite scroll pagination. Ad slot between sections.",
     "Create src/screens/PostDetailScreen.tsx - Full post view with: (1) Hero image with category badge overlay, (2) Title + meta (date, author, reading time, views, comments count), (3) Reading progress bar at top (animated based on scroll position), (4) HTML content rendered with react-native-render-html, (5) Tags section, (6) Social share buttons (Facebook, Twitter/X, WhatsApp, Telegram, LinkedIn, Copy Link using react-native-share), (7) Like button with count (persisted via AsyncStorage), (8) Bookmark button (persisted via AsyncStorage), (9) Author box with avatar and bio, (10) Related posts grid (3 posts from same category), (11) Ad slot after 3rd paragraph equivalent. Image zoom on tap for post images.",
