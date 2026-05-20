@@ -14,14 +14,15 @@ import { useRoute } from '@react-navigation/native';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useFontSize } from '@/contexts/FontSizeContext';
 import { useTranslation } from '@/i18n';
-import { fetchPost, fetchPostsByCategory, fetchAuthor } from '@/services/api';
-import { Post, Author } from '@/types';
+import { fetchPost, fetchPostsByCategory, fetchAuthor, fetchTags } from '@/services/api';
+import { Post, Author, Tag } from '@/types';
 import { ReadingProgressBar } from '@/components/news/ReadingProgressBar';
 import { ShareButtons } from '@/components/news/ShareButtons';
 import { LikeBookmarkBar } from '@/components/news/LikeBookmarkBar';
 import { AuthorBox } from '@/components/news/AuthorBox';
 import { PostCard } from '@/components/news/PostCard';
 import { AdSlot } from '@/components/common/AdSlot';
+import { ErrorView } from '@/components/common/ErrorView';
 import RenderHtml from 'react-native-render-html';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -36,9 +37,12 @@ export const PostDetailScreen: React.FC = () => {
   const [post, setPost] = useState<Post | null>(null);
   const [author, setAuthor] = useState<Author | null>(null);
   const [relatedPosts, setRelatedPosts] = useState<Post[]>([]);
+  const [tags, setTags] = useState<Tag[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<number>(0);
   const [imageZoomUri, setImageZoomUri] = useState<string | null>(null);
+  const [heroImageUrl, setHeroImageUrl] = useState<string | null>(null);
 
   useEffect(() => {
     loadPost();
@@ -46,9 +50,26 @@ export const PostDetailScreen: React.FC = () => {
 
   const loadPost = async () => {
     setLoading(true);
+    setError(null);
     try {
       const postData = await fetchPost(postId);
       setPost(postData);
+
+      // Extract hero image from _embedded data
+      const embeddedMedia = postData._embedded?.['wp:featuredmedia']?.[0];
+      if (embeddedMedia?.source_url) {
+        setHeroImageUrl(embeddedMedia.source_url);
+      }
+
+      // Load tags
+      if (postData.tags.length > 0) {
+        try {
+          const tagData = await fetchTags(postData.tags);
+          setTags(tagData);
+        } catch (e) {
+          // Tags are non-critical, continue without them
+        }
+      }
 
       // Load author
       if (postData.author) {
@@ -56,7 +77,7 @@ export const PostDetailScreen: React.FC = () => {
           const authorData = await fetchAuthor(postData.author);
           setAuthor(authorData);
         } catch (e) {
-          // Silently fail
+          // Author is non-critical
         }
       }
 
@@ -66,11 +87,11 @@ export const PostDetailScreen: React.FC = () => {
           const related = await fetchPostsByCategory(postData.categories[0], 1, 3);
           setRelatedPosts(related.data.filter((p) => p.id !== postId));
         } catch (e) {
-          // Silently fail
+          // Related posts are non-critical
         }
       }
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to load post');
     } finally {
       setLoading(false);
     }
@@ -97,6 +118,10 @@ export const PostDetailScreen: React.FC = () => {
     return Math.max(1, Math.ceil(wordCount / 200));
   };
 
+  if (error) {
+    return <ErrorView message={error} onRetry={loadPost} />;
+  }
+
   if (loading || !post) {
     return (
       <View style={[styles.loadingContainer, { backgroundColor: theme.colors.background }]}>
@@ -116,29 +141,25 @@ export const PostDetailScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
       >
         {/* Hero Image */}
-        <TouchableOpacity
-          activeOpacity={0.9}
-          onPress={() =>
-            setImageZoomUri(
-              `https://infobd.online/wp-json/wp/v2/media/${post.featured_media}`
-            )
-          }
-        >
-          <View style={styles.heroContainer}>
-            <Image
-              source={{
-                uri: `https://infobd.online/wp-json/wp/v2/media/${post.featured_media}`,
-              }}
-              style={styles.heroImage}
-              resizeMode="cover"
-            />
-            <View style={[styles.categoryOverlay, { backgroundColor: theme.colors.primary }]}>
-              <Text style={[styles.categoryText, { fontSize: 11 * scale }]}>
-                {t('news')}
-              </Text>
+        {heroImageUrl && (
+          <TouchableOpacity
+            activeOpacity={0.9}
+            onPress={() => setImageZoomUri(heroImageUrl)}
+          >
+            <View style={styles.heroContainer}>
+              <Image
+                source={{ uri: heroImageUrl }}
+                style={styles.heroImage}
+                resizeMode="cover"
+              />
+              <View style={[styles.categoryOverlay, { backgroundColor: theme.colors.primary }]}>
+                <Text style={[styles.categoryText, { fontSize: 11 * scale }]}>
+                  {t('news')}
+                </Text>
+              </View>
             </View>
-          </View>
-        </TouchableOpacity>
+          </TouchableOpacity>
+        )}
 
         <View style={styles.contentContainer}>
           {/* Title */}
@@ -194,15 +215,15 @@ export const PostDetailScreen: React.FC = () => {
           <AdSlot size="rectangle" />
 
           {/* Tags */}
-          {post.tags.length > 0 && (
+          {tags.length > 0 && (
             <View style={styles.tagsRow}>
-              {post.tags.map((tagId) => (
+              {tags.map((tag) => (
                 <View
-                  key={tagId}
+                  key={tag.id}
                   style={[styles.tag, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}
                 >
                   <Text style={[styles.tagText, { color: theme.colors.textSecondary, fontSize: 11 * scale }]}>
-                    #{tagId}
+                    #{tag.name}
                   </Text>
                 </View>
               ))}

@@ -86,7 +86,7 @@ export const WishlistScreen: React.FC = () => {
               activeOpacity={0.7}
             >
               <Image
-                source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${item.featured_media}` }}
+                source={{ uri: item._embedded?.['wp:featuredmedia']?.[0]?.source_url || '' }}
                 style={styles.thumbnail}
                 resizeMode="cover"
               />

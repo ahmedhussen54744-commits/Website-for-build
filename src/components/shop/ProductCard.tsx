@@ -48,7 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     >
       <View style={styles.imageContainer}>
         <Image
-          source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${product.featured_media}` }}
+          source={{ uri: product._embedded?.['wp:featuredmedia']?.[0]?.source_url || '' }}
           style={styles.image}
           resizeMode="cover"
         />

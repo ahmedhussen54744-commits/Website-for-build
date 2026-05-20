@@ -16,6 +16,7 @@ import { Game } from '@/types';
 import { ScoreCircle } from '@/components/gaming/ScoreCircle';
 import { CountdownTimer } from '@/components/gaming/CountdownTimer';
 import { SystemRequirements } from '@/components/gaming/SystemRequirements';
+import { ErrorView } from '@/components/common/ErrorView';
 import RenderHtml from 'react-native-render-html';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -28,6 +29,8 @@ export const GameDetailScreen: React.FC = () => {
 
   const [game, setGame] = useState<Game | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [heroImageUrl, setHeroImageUrl] = useState<string | null>(null);
 
   useEffect(() => {
     loadGame();
@@ -35,11 +38,18 @@ export const GameDetailScreen: React.FC = () => {
 
   const loadGame = async () => {
     setLoading(true);
+    setError(null);
     try {
       const data = await fetchGame(gameId);
       setGame(data);
-    } catch (error) {
-      // Handle error silently
+
+      // Extract hero image from _embedded data
+      const embeddedMedia = data._embedded?.['wp:featuredmedia']?.[0];
+      if (embeddedMedia?.source_url) {
+        setHeroImageUrl(embeddedMedia.source_url);
+      }
+    } catch (err) {
+      setError('Failed to load game');
     } finally {
       setLoading(false);
     }
@@ -48,6 +58,10 @@ export const GameDetailScreen: React.FC = () => {
   const isUpcoming = (dateStr: string): boolean => {
     return new Date(dateStr).getTime() > Date.now();
   };
+
+  if (error) {
+    return <ErrorView message={error} onRetry={loadGame} />;
+  }
 
   if (loading || !game) {
     return (
@@ -63,11 +77,13 @@ export const GameDetailScreen: React.FC = () => {
       showsVerticalScrollIndicator={false}
     >
       {/* Hero Image */}
-      <Image
-        source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${game.featured_media}` }}
-        style={styles.heroImage}
-        resizeMode="cover"
-      />
+      {heroImageUrl && (
+        <Image
+          source={{ uri: heroImageUrl }}
+          style={styles.heroImage}
+          resizeMode="cover"
+        />
+      )}
 
       <View style={styles.content}>
         {/* Title */}

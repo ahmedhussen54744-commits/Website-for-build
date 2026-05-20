@@ -1,3 +1,22 @@
+export interface WpFeaturedMedia {
+  id: number;
+  source_url: string;
+  media_details?: {
+    width: number;
+    height: number;
+    sizes?: {
+      thumbnail?: { source_url: string };
+      medium?: { source_url: string };
+      large?: { source_url: string };
+      full?: { source_url: string };
+    };
+  };
+}
+
+export interface WpEmbedded {
+  'wp:featuredmedia'?: WpFeaturedMedia[];
+}
+
 export interface Post {
   id: number;
   title: { rendered: string };
@@ -14,6 +33,7 @@ export interface Post {
     _infobd_breaking: boolean;
     _infobd_trending: boolean;
   };
+  _embedded?: WpEmbedded;
 }
 
 export interface Category {
@@ -40,6 +60,7 @@ export interface Game {
   };
   game_genre: number[];
   game_platform: number[];
+  _embedded?: WpEmbedded;
 }
 
 export interface GameGenre {
@@ -70,6 +91,7 @@ export interface Product {
     _product_buy_url: string;
   };
   product_cat: number[];
+  _embedded?: WpEmbedded;
 }
 
 export interface ProductCategory {
@@ -109,4 +131,11 @@ export interface PaginatedResponse<T> {
   data: T[];
   totalPages: number;
   total: number;
+}
+
+export interface Tag {
+  id: number;
+  name: string;
+  slug: string;
+  count: number;
 }

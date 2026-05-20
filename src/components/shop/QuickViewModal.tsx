@@ -66,7 +66,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
             <Text style={[styles.closeText, { color: theme.colors.text }]}>X</Text>
           </TouchableOpacity>
           <Image
-            source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${product.featured_media}` }}
+            source={{ uri: product._embedded?.['wp:featuredmedia']?.[0]?.source_url || '' }}
             style={styles.image}
             resizeMode="cover"
           />

@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-004",
+  "type": "fix",
+  "description": "Fix critical code review issues: broken hero image URIs, error handling, unregistered navigation routes, notification wiring, tags display, and settings notification toggle.",
+  "status": "in_progress",
+  "steps": [
+    "Fix broken hero image URIs in PostDetailScreen, GameDetailScreen, ProductDetailScreen by using _embedded['wp:featuredmedia'][0].source_url",
+    "Add _embedded optional field to Post, Game, Product types in src/types/index.ts",
+    "Add fetchTags function to src/services/api.ts",
+    "Fix error handling in HomeScreen, PostDetailScreen, GamesScreen, ShopScreen, SearchScreen - show ErrorView",
+    "Fix unregistered navigation routes - remove AuthorProfile, GamesByGenre, ProductsByCategory from types.ts",
+    "Wire up notifications in App.tsx",
+    "Fix tags display in PostDetailScreen to show tag names",
+    "Wire SettingsScreen notification toggle to registerForPushNotifications"
+  ],
+  "acceptance_criteria": [
+    "Hero images use source_url from _embedded data, not the media endpoint URL",
+    "All screens with empty catch blocks now show ErrorView with retry",
+    "Navigation types don't include unregistered routes",
+    "App.tsx calls setupNotificationHandler and registerForPushNotifications on mount",
+    "PostDetailScreen fetches and displays tag names instead of IDs",
+    "SettingsScreen notification toggle calls registerForPushNotifications when enabled"
+  ],
+  "verification": [
+    "All modified files have valid syntax",
+    "All imports resolve correctly"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}

@@ -34,17 +34,21 @@ export const PostCard: React.FC<PostCardProps> = ({
     return Math.max(1, Math.ceil(wordCount / 200));
   };
 
+  const thumbnailUrl = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+
   return (
     <TouchableOpacity
       style={[styles.container, { backgroundColor: theme.colors.card, ...theme.shadows.sm }]}
       onPress={onPress}
       activeOpacity={0.7}
     >
-      <Image
-        source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${post.featured_media}` }}
-        style={styles.thumbnail}
-        resizeMode="cover"
-      />
+      {thumbnailUrl && (
+        <Image
+          source={{ uri: thumbnailUrl }}
+          style={styles.thumbnail}
+          resizeMode="cover"
+        />
+      )}
       <View style={styles.content}>
         {categoryName && (
           <View style={[styles.categoryBadge, { backgroundColor: categoryColor + '20' }]}>

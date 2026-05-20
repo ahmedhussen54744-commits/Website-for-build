@@ -21,7 +21,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onPress }) => {
       activeOpacity={0.8}
     >
       <Image
-        source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${game.featured_media}` }}
+        source={{ uri: game._embedded?.['wp:featuredmedia']?.[0]?.source_url || '' }}
         style={styles.thumbnail}
         resizeMode="cover"
       />

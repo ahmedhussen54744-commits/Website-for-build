@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -15,6 +15,9 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { useFontSize } from '@/contexts/FontSizeContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTranslation } from '@/i18n';
+import { registerForPushNotifications } from '@/services/notifications';
+
+const NOTIFICATIONS_PREF_KEY = 'notifications_enabled';
 
 export const SettingsScreen: React.FC = () => {
   const { theme, isDark, toggleTheme } = useTheme();
@@ -24,6 +27,34 @@ export const SettingsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
 
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean>(true);
+
+  useEffect(() => {
+    loadNotificationPref();
+  }, []);
+
+  const loadNotificationPref = async () => {
+    try {
+      const stored = await AsyncStorage.getItem(NOTIFICATIONS_PREF_KEY);
+      if (stored !== null) {
+        setNotificationsEnabled(stored === 'true');
+      }
+    } catch (e) {
+      // Use default
+    }
+  };
+
+  const handleNotificationToggle = async (value: boolean) => {
+    setNotificationsEnabled(value);
+    try {
+      await AsyncStorage.setItem(NOTIFICATIONS_PREF_KEY, String(value));
+      if (value) {
+        await registerForPushNotifications();
+      }
+    } catch (e) {
+      // Store preference failed, revert UI
+      setNotificationsEnabled(!value);
+    }
+  };
 
   const handleClearAll = () => {
     Alert.alert(
@@ -148,7 +179,7 @@ export const SettingsScreen: React.FC = () => {
           </Text>
           <Switch
             value={notificationsEnabled}
-            onValueChange={setNotificationsEnabled}
+            onValueChange={handleNotificationToggle}
             trackColor={{ false: '#767577', true: theme.colors.primary + '80' }}
             thumbColor={notificationsEnabled ? theme.colors.primary : '#f4f3f4'}
           />

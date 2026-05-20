@@ -12,6 +12,7 @@ import { fetchGames, fetchGameGenres } from '@/services/api';
 import { Game, GameGenre } from '@/types';
 import { GenreFilter } from '@/components/gaming/GenreFilter';
 import { GameCard } from '@/components/gaming/GameCard';
+import { ErrorView } from '@/components/common/ErrorView';
 
 export const GamesScreen: React.FC = () => {
   const { theme } = useTheme();
@@ -25,6 +26,7 @@ export const GamesScreen: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     loadInitialData();
@@ -32,6 +34,7 @@ export const GamesScreen: React.FC = () => {
 
   const loadInitialData = async () => {
     setLoading(true);
+    setError(null);
     try {
       const [gamesRes, genresData] = await Promise.all([
         fetchGames(1),
@@ -41,8 +44,8 @@ export const GamesScreen: React.FC = () => {
       setGenres(genresData);
       setHasMore(1 < gamesRes.totalPages);
       setPage(1);
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to load games');
     } finally {
       setLoading(false);
     }
@@ -64,8 +67,8 @@ export const GamesScreen: React.FC = () => {
       setGames((prev) => [...prev, ...response.data]);
       setPage(nextPage);
       setHasMore(nextPage < response.totalPages);
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to load more games');
     } finally {
       setLoadingMore(false);
     }
@@ -82,6 +85,10 @@ export const GamesScreen: React.FC = () => {
   const navigateToGame = (gameId: number) => {
     navigation.navigate('GameDetail', { gameId });
   };
+
+  if (error && !loading) {
+    return <ErrorView message={error} onRetry={loadInitialData} />;
+  }
 
   if (loading) {
     return (

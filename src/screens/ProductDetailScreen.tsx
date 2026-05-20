@@ -19,6 +19,7 @@ import { Product } from '@/types';
 import { useWishlist } from '@/hooks/useWishlist';
 import { PriceDisplay } from '@/components/shop/PriceDisplay';
 import { WishlistButton } from '@/components/shop/WishlistButton';
+import { ErrorView } from '@/components/common/ErrorView';
 import RenderHtml from 'react-native-render-html';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -33,6 +34,8 @@ export const ProductDetailScreen: React.FC = () => {
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [heroImageUrl, setHeroImageUrl] = useState<string | null>(null);
 
   useEffect(() => {
     loadProduct();
@@ -40,11 +43,18 @@ export const ProductDetailScreen: React.FC = () => {
 
   const loadProduct = async () => {
     setLoading(true);
+    setError(null);
     try {
       const data = await fetchProduct(productId);
       setProduct(data);
-    } catch (error) {
-      // Handle error silently
+
+      // Extract hero image from _embedded data
+      const embeddedMedia = data._embedded?.['wp:featuredmedia']?.[0];
+      if (embeddedMedia?.source_url) {
+        setHeroImageUrl(embeddedMedia.source_url);
+      }
+    } catch (err) {
+      setError('Failed to load product');
     } finally {
       setLoading(false);
     }
@@ -79,6 +89,10 @@ export const ProductDetailScreen: React.FC = () => {
     }
   };
 
+  if (error) {
+    return <ErrorView message={error} onRetry={loadProduct} />;
+  }
+
   if (loading || !product) {
     return (
       <View style={[styles.loadingContainer, { backgroundColor: theme.colors.background }]}>
@@ -95,11 +109,13 @@ export const ProductDetailScreen: React.FC = () => {
       showsVerticalScrollIndicator={false}
     >
       {/* Product Image */}
-      <Image
-        source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${product.featured_media}` }}
-        style={styles.image}
-        resizeMode="cover"
-      />
+      {heroImageUrl && (
+        <Image
+          source={{ uri: heroImageUrl }}
+          style={styles.image}
+          resizeMode="cover"
+        />
+      )}
 
       <View style={styles.content}>
         {/* Title & SKU */}

@@ -18,6 +18,7 @@ import { Product, ProductCategory } from '@/types';
 import { useWishlist } from '@/hooks/useWishlist';
 import { ProductCard } from '@/components/shop/ProductCard';
 import { QuickViewModal } from '@/components/shop/QuickViewModal';
+import { ErrorView } from '@/components/common/ErrorView';
 
 export const ShopScreen: React.FC = () => {
   const { theme } = useTheme();
@@ -35,6 +36,7 @@ export const ShopScreen: React.FC = () => {
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     loadInitialData();
@@ -42,6 +44,7 @@ export const ShopScreen: React.FC = () => {
 
   const loadInitialData = async () => {
     setLoading(true);
+    setError(null);
     try {
       const [productsRes, catsData] = await Promise.all([
         fetchProducts(1),
@@ -51,8 +54,8 @@ export const ShopScreen: React.FC = () => {
       setCategories(catsData);
       setHasMore(1 < productsRes.totalPages);
       setPage(1);
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to load products');
     } finally {
       setLoading(false);
     }
@@ -74,8 +77,8 @@ export const ShopScreen: React.FC = () => {
       setProducts((prev) => [...prev, ...response.data]);
       setPage(nextPage);
       setHasMore(nextPage < response.totalPages);
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to load more products');
     } finally {
       setLoadingMore(false);
     }
@@ -96,6 +99,10 @@ export const ShopScreen: React.FC = () => {
   const navigateToProduct = (productId: number) => {
     navigation.navigate('ProductDetail', { productId });
   };
+
+  if (error && !loading) {
+    return <ErrorView message={error} onRetry={loadInitialData} />;
+  }
 
   if (loading) {
     return (

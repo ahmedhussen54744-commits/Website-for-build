@@ -45,7 +45,7 @@ export const TrendingPosts: React.FC<TrendingPostsProps> = ({ posts, onPress }) 
         >
           <View style={styles.imageContainer}>
             <Image
-              source={{ uri: `https://infobd.online/wp-json/wp/v2/media/${post.featured_media}` }}
+              source={{ uri: post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '' }}
               style={styles.thumbnail}
               resizeMode="cover"
             />

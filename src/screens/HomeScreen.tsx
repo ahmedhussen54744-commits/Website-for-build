@@ -17,6 +17,7 @@ import { BreakingNewsTicker } from '@/components/news/BreakingNewsTicker';
 import { TrendingPosts } from '@/components/news/TrendingPosts';
 import { PostCard } from '@/components/news/PostCard';
 import { AdSlot } from '@/components/common/AdSlot';
+import { ErrorView } from '@/components/common/ErrorView';
 
 export const HomeScreen: React.FC = () => {
   const { theme } = useTheme();
@@ -32,6 +33,7 @@ export const HomeScreen: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     loadInitialData();
@@ -39,6 +41,7 @@ export const HomeScreen: React.FC = () => {
 
   const loadInitialData = async () => {
     setLoading(true);
+    setError(null);
     try {
       const [breakingRes, trendingRes, postsRes] = await Promise.all([
         fetchBreakingNews(),
@@ -50,8 +53,8 @@ export const HomeScreen: React.FC = () => {
       setLatestPosts(postsRes.data);
       setHasMore(1 < postsRes.totalPages);
       setPage(1);
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to load data');
     } finally {
       setLoading(false);
     }
@@ -72,8 +75,8 @@ export const HomeScreen: React.FC = () => {
       setLatestPosts((prev) => [...prev, ...response.data]);
       setPage(nextPage);
       setHasMore(nextPage < response.totalPages);
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to load more posts');
     } finally {
       setLoadingMore(false);
     }
@@ -109,6 +112,10 @@ export const HomeScreen: React.FC = () => {
       </View>
     );
   };
+
+  if (error && !loading) {
+    return <ErrorView message={error} onRetry={loadInitialData} />;
+  }
 
   if (loading) {
     return (

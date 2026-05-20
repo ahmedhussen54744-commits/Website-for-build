@@ -17,6 +17,7 @@ import { searchPosts } from '@/services/api';
 import { Post } from '@/types';
 import { useDebounce } from '@/hooks/useDebounce';
 import { PostCard } from '@/components/news/PostCard';
+import { ErrorView } from '@/components/common/ErrorView';
 
 const RECENT_SEARCHES_KEY = 'recent_searches';
 
@@ -30,6 +31,7 @@ export const SearchScreen: React.FC = () => {
   const [results, setResults] = useState<Post[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
   const debouncedQuery = useDebounce(query, 300);
 
   useEffect(() => {
@@ -67,12 +69,13 @@ export const SearchScreen: React.FC = () => {
 
   const performSearch = async (searchQuery: string) => {
     setLoading(true);
+    setError(null);
     try {
       const response = await searchPosts(searchQuery, 1, 20);
       setResults(response.data);
       saveRecentSearch(searchQuery);
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      setError('Failed to search');
     } finally {
       setLoading(false);
     }
@@ -126,6 +129,8 @@ export const SearchScreen: React.FC = () => {
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
         </View>
+      ) : error ? (
+        <ErrorView message={error} onRetry={() => performSearch(debouncedQuery)} />
       ) : query.trim().length === 0 ? (
         renderRecentSearches()
       ) : (

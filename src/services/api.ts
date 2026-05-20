@@ -8,6 +8,7 @@ import {
   ProductCategory,
   MediaItem,
   Author,
+  Tag,
   PaginatedResponse,
 } from '@/types';
 
@@ -128,4 +129,9 @@ export const fetchTrendingPosts = (page: number = 1): Promise<PaginatedResponse<
 export const fetchBreakingNews = (): Promise<PaginatedResponse<Post>> => {
   const url = `${ENDPOINTS.posts(1, 5)}&meta_key=_infobd_breaking&meta_value=1`;
   return fetchPaginated<Post>(url);
+};
+
+export const fetchTags = (ids: number[]): Promise<Tag[]> => {
+  if (ids.length === 0) return Promise.resolve([]);
+  return fetchJson<Tag[]>(ENDPOINTS.tags(ids));
 };

@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer } from '@react-navigation/native';
 import { ThemeProvider, useTheme } from '@/contexts/ThemeContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { FontSizeProvider } from '@/contexts/FontSizeContext';
 import { RootNavigator } from '@/navigation/RootNavigator';
+import { setupNotificationHandler, registerForPushNotifications } from '@/services/notifications';
 
 const AppContent: React.FC = () => {
   const { theme, isDark } = useTheme();
+
+  useEffect(() => {
+    setupNotificationHandler();
+    registerForPushNotifications();
+  }, []);
 
   return (
     <NavigationContainer
