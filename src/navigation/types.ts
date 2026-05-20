@@ -12,6 +12,7 @@ export type HomeStackParamList = {
   CategoryPosts: { categoryId: number; categoryName: string };
   AuthorProfile: { authorId: number };
   Search: undefined;
+  WebView: { url: string; title?: string };
 };
 
 export type CategoriesStackParamList = {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useTranslation } from '@/i18n';
 import {
@@ -13,32 +13,20 @@ import {
   SettingsStackParamList,
 } from './types';
 
-// Placeholder screens - will be replaced in subsequent features
-const PlaceholderScreen: React.FC<{ name: string }> = ({ name }) => {
-  const { theme } = useTheme();
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.background }}>
-      <Text style={{ color: theme.colors.text, fontSize: 18 }}>{name}</Text>
-    </View>
-  );
-};
-
-const HomeScreen = () => <PlaceholderScreen name="Home" />;
-const PostDetailScreen = () => <PlaceholderScreen name="Post Detail" />;
-const CategoryPostsScreen = () => <PlaceholderScreen name="Category Posts" />;
-const AuthorProfileScreen = () => <PlaceholderScreen name="Author" />;
-const SearchScreen = () => <PlaceholderScreen name="Search" />;
-const CategoriesScreen = () => <PlaceholderScreen name="Categories" />;
-const GamesListScreen = () => <PlaceholderScreen name="Games" />;
-const GameDetailScreen = () => <PlaceholderScreen name="Game Detail" />;
-const GamesByGenreScreen = () => <PlaceholderScreen name="Games by Genre" />;
-const ProductsListScreen = () => <PlaceholderScreen name="Shop" />;
-const ProductDetailScreen = () => <PlaceholderScreen name="Product Detail" />;
-const ProductsByCategoryScreen = () => <PlaceholderScreen name="Products by Category" />;
-const SettingsScreen = () => <PlaceholderScreen name="Settings" />;
-const AboutScreen = () => <PlaceholderScreen name="About" />;
-const BookmarksScreen = () => <PlaceholderScreen name="Bookmarks" />;
-const WishlistScreen = () => <PlaceholderScreen name="Wishlist" />;
+// Import actual screen components
+import { HomeScreen } from '@/screens/HomeScreen';
+import { PostDetailScreen } from '@/screens/PostDetailScreen';
+import { CategoriesScreen } from '@/screens/CategoriesScreen';
+import { CategoryPostsScreen } from '@/screens/CategoryPostsScreen';
+import { GamesScreen } from '@/screens/GamesScreen';
+import { GameDetailScreen } from '@/screens/GameDetailScreen';
+import { ShopScreen } from '@/screens/ShopScreen';
+import { ProductDetailScreen } from '@/screens/ProductDetailScreen';
+import { SearchScreen } from '@/screens/SearchScreen';
+import { SettingsScreen } from '@/screens/SettingsScreen';
+import { BookmarksScreen } from '@/screens/BookmarksScreen';
+import { WishlistScreen } from '@/screens/WishlistScreen';
+import WebViewScreen from '@/screens/WebViewScreen';
 
 // Stack Navigators
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
@@ -60,8 +48,8 @@ const HomeStackNavigator = () => {
       <HomeStack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
       <HomeStack.Screen name="PostDetail" component={PostDetailScreen} options={{ title: '' }} />
       <HomeStack.Screen name="CategoryPosts" component={CategoryPostsScreen} />
-      <HomeStack.Screen name="AuthorProfile" component={AuthorProfileScreen} />
       <HomeStack.Screen name="Search" component={SearchScreen} />
+      <HomeStack.Screen name="WebView" component={WebViewScreen} options={{ headerShown: false }} />
     </HomeStack.Navigator>
   );
 };
@@ -93,9 +81,8 @@ const GamesStackNavigator = () => {
         headerTitleStyle: { fontWeight: 'bold' },
       }}
     >
-      <GamesStack.Screen name="GamesList" component={GamesListScreen} options={{ headerShown: false }} />
+      <GamesStack.Screen name="GamesList" component={GamesScreen} options={{ headerShown: false }} />
       <GamesStack.Screen name="GameDetail" component={GameDetailScreen} options={{ title: '' }} />
-      <GamesStack.Screen name="GamesByGenre" component={GamesByGenreScreen} />
     </GamesStack.Navigator>
   );
 };
@@ -110,9 +97,8 @@ const ShopStackNavigator = () => {
         headerTitleStyle: { fontWeight: 'bold' },
       }}
     >
-      <ShopStack.Screen name="ProductsList" component={ProductsListScreen} options={{ headerShown: false }} />
+      <ShopStack.Screen name="ProductsList" component={ShopScreen} options={{ headerShown: false }} />
       <ShopStack.Screen name="ProductDetail" component={ProductDetailScreen} options={{ title: '' }} />
-      <ShopStack.Screen name="ProductsByCategory" component={ProductsByCategoryScreen} />
     </ShopStack.Navigator>
   );
 };
@@ -128,7 +114,6 @@ const SettingsStackNavigator = () => {
       }}
     >
       <SettingsStack.Screen name="Settings" component={SettingsScreen} options={{ headerShown: false }} />
-      <SettingsStack.Screen name="About" component={AboutScreen} />
       <SettingsStack.Screen name="Bookmarks" component={BookmarksScreen} />
       <SettingsStack.Screen name="Wishlist" component={WishlistScreen} />
     </SettingsStack.Navigator>
